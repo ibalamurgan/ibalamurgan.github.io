@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balamurgan Illavarasan — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A0F1A;
+    --surface: #101828;
+    --surface-2: #16213A;
+    --trace: #1E2C47;
+    --text: #E7ECF5;
+    --text-dim: #8B96AC;
+    --accent: #5EEAD4;   /* trace teal */
+    --accent-2: #F2B84B; /* copper/amber solder */
+    --danger: #FF6B6B;
+    --radius: 3px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(94,234,212,0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--accent); color:#04121A;}
+
+  /* ---------- Layout shell ---------- */
+  .wrap{max-width:1040px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,15,26,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--trace);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px; max-width:1040px; margin:0 auto;
+  }
+  .logo{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.08em;
+    color:var(--accent);
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{width:7px; height:7px; border-radius:50%; background:var(--accent-2); box-shadow:0 0 8px var(--accent-2);}
+  nav.links{display:flex; gap:28px; font-family:var(--mono); font-size:12px; letter-spacing:0.06em;}
+  nav.links a{color:var(--text-dim); transition:color .2s;}
+  nav.links a:hover{color:var(--accent);}
+  .nav-cta{
+    font-family:var(--mono); font-size:12px; color:var(--bg);
+    background:var(--accent); padding:8px 14px; border-radius:var(--radius);
+    border:1px solid var(--accent);
+  }
+  .nav-cta:hover{background:transparent; color:var(--accent);}
+  .menu-toggle{display:none;}
+
+  /* ---------- Circuit spine (signature element) ---------- */
+  .spine{
+    position:absolute; left:24px; top:0; bottom:0; width:2px;
+    display:none;
+  }
+  @media(min-width:900px){ .spine{display:block;} }
+  .spine svg{position:sticky; top:120px; height:calc(100vh - 160px);}
+
+  section{position:relative; padding:120px 0 40px;}
+  #about{padding-top:80px;}
+  .pad{
+    position:absolute; left:-34px; top:8px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--surface); border:2px solid var(--trace);
+    transition: all .4s ease;
+  }
+  .pad.lit{border-color:var(--accent); background:var(--accent); box-shadow:0 0 14px var(--accent);}
+  @media(max-width:899px){ .pad{display:none;} }
+
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.12em;
+    color:var(--accent-2); text-transform:uppercase; margin-bottom:14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--accent-2);}
+
+  h1,h2,h3{font-family:var(--display); font-weight:600; letter-spacing:-0.01em;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding-top:64px; min-height:88vh; display:flex; align-items:center;}
+  .chip{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:var(--mono); font-size:12px; color:var(--text-dim);
+    border:1px solid var(--trace); padding:6px 12px; border-radius:20px;
+    margin-bottom:28px;
+  }
+  .chip .pulse{width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.3;}}
+  .hero h1{
+    font-size:clamp(38px, 7vw, 76px);
+    line-height:1.02;
+    margin-bottom:22px;
+  }
+  .hero h1 span{color:var(--accent);}
+  .hero p.sub{
+    font-size:clamp(16px,2vw,19px); color:var(--text-dim); max-width:560px; margin-bottom:36px;
+  }
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:52px;}
+  .btn{
+    font-family:var(--mono); font-size:13px; padding:13px 22px; border-radius:var(--radius);
+    border:1px solid var(--trace); transition:all .2s ease; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn.primary{background:var(--accent); color:#04121A; border-color:var(--accent); font-weight:600;}
+  .btn.primary:hover{box-shadow:0 0 20px rgba(94,234,212,0.35); transform:translateY(-1px);}
+  .btn.ghost{color:var(--text); }
+  .btn.ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+  .stat-rail{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--trace); border:1px solid var(--trace); border-radius:var(--radius); overflow:hidden;
+    max-width:640px;
+  }
+  .stat{background:var(--surface); padding:20px 18px;}
+  .stat .n{font-family:var(--display); font-size:28px; color:var(--accent);}
+  .stat .l{font-family:var(--mono); font-size:11px; color:var(--text-dim); letter-spacing:0.05em; margin-top:4px;}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:56px;}
+  @media(max-width:800px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid h2{font-size:32px; margin-bottom:20px;}
+  .about-grid p{color:var(--text-dim); font-size:16px; margin-bottom:16px;}
+  .edu-card{
+    background:var(--surface); border:1px solid var(--trace); border-radius:var(--radius);
+    padding:20px 22px; margin-bottom:14px;
+  }
+  .edu-card .deg{font-family:var(--display); font-size:15px; margin-bottom:4px;}
+  .edu-card .school{font-size:13px; color:var(--text-dim);}
+  .edu-card .meta{font-family:var(--mono); font-size:11px; color:var(--accent-2); margin-top:8px; display:flex; justify-content:space-between;}
+
+  /* ---------- Projects ---------- */
+  h2.section-title{font-size:32px; margin-bottom:44px;}
+  .project{
+    border:1px solid var(--trace); border-radius:var(--radius); background:var(--surface);
+    margin-bottom:22px; overflow:hidden;
+  }
+  .project-head{
+    padding:22px 26px; display:flex; align-items:baseline; justify-content:space-between; gap:16px;
+    border-bottom:1px solid var(--trace); flex-wrap:wrap;
+  }
+  .project-head h3{font-size:20px;}
+  .project-tag{font-family:var(--mono); font-size:11px; color:var(--accent); border:1px solid var(--accent); padding:4px 10px; border-radius:12px; white-space:nowrap;}
+  .project-body{padding:22px 26px;}
+  .project-body ul{list-style:none;}
+  .project-body li{
+    position:relative; padding-left:22px; margin-bottom:10px; color:var(--text-dim); font-size:15px;
+  }
+  .project-body li::before{content:'›'; position:absolute; left:0; color:var(--accent-2); font-family:var(--mono);}
+
+  /* ---------- Skills ---------- */
+  .skills-table{border:1px solid var(--trace); border-radius:var(--radius); overflow:hidden;}
+  .skill-row{
+    display:grid; grid-template-columns:200px 1fr; border-bottom:1px solid var(--trace);
+  }
+  .skill-row:last-child{border-bottom:none;}
+  .skill-row .label{
+    font-family:var(--mono); font-size:12px; color:var(--accent-2);
+    background:var(--surface-2); padding:18px 20px; display:flex; align-items:center;
+    letter-spacing:0.04em;
+  }
+  .skill-row .values{
+    padding:18px 20px; background:var(--surface); display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+  }
+  .tag{
+    font-size:13px; padding:6px 12px; border-radius:16px; border:1px solid var(--trace); color:var(--text);
+  }
+  @media(max-width:640px){ .skill-row{grid-template-columns:1fr;} .skill-row .label{padding:12px 16px;} }
+
+  /* ---------- Certifications + Achievements ---------- */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:56px;}
+  @media(max-width:800px){.two-col{grid-template-columns:1fr;}}
+  .list-card{background:var(--surface); border:1px solid var(--trace); border-radius:var(--radius); padding:26px;}
+  .list-card h3{font-size:15px; font-family:var(--mono); color:var(--accent); letter-spacing:0.06em; margin-bottom:18px; text-transform:uppercase;}
+  .list-card ul{list-style:none;}
+  .list-card li{
+    padding:12px 0; border-bottom:1px solid var(--trace); font-size:14.5px; color:var(--text-dim);
+    display:flex; gap:10px;
+  }
+  .list-card li:last-child{border-bottom:none;}
+  .list-card li::before{content:'◆'; color:var(--accent-2); font-size:9px; margin-top:6px;}
+  .achievement-hero{
+    background:linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+    border:1px solid var(--accent-2); border-radius:var(--radius); padding:30px 26px; text-align:center;
+  }
+  .achievement-hero .big{font-family:var(--display); font-size:54px; color:var(--accent-2); line-height:1;}
+  .achievement-hero .cap{font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-top:10px; letter-spacing:0.05em;}
+
+  /* ---------- Languages ---------- */
+  .lang-strip{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;}
+  .lang-pill{font-family:var(--mono); font-size:12px; padding:8px 16px; border:1px solid var(--trace); border-radius:20px; color:var(--text-dim);}
+
+  /* ---------- Contact / Footer ---------- */
+  footer{
+    margin-top:60px; border-top:1px solid var(--trace);
+    padding:70px 0 40px;
+  }
+  .contact-inner{text-align:center; max-width:640px; margin:0 auto;}
+  footer h2{font-size:34px; margin-bottom:16px;}
+  footer p{color:var(--text-dim); margin-bottom:34px;}
+  .contact-links{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:60px;}
+  .contact-links a{
+    font-family:var(--mono); font-size:13px; border:1px solid var(--trace); padding:12px 20px; border-radius:var(--radius);
+    transition:all .2s;
+  }
+  .contact-links a:hover{border-color:var(--accent); color:var(--accent);}
+  .foot-note{text-align:center; font-family:var(--mono); font-size:11px; color:var(--text-dim); opacity:.6;}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo"><span class="dot"></span>BI // PORTFOLIO</div>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#credentials">Credentials</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Contact</a>
+  </div>
+</header>
+
+<div class="spine">
+  <svg width="2" height="100%" viewBox="0 0 2 800" preserveAspectRatio="none">
+    <line x1="1" y1="0" x2="1" y2="800" stroke="#1E2C47" stroke-width="2"/>
+  </svg>
+</div>
+
+<div class="wrap">
+
+  <section class="hero" id="top">
+    <div>
+      <div class="chip"><span class="pulse"></span>OPEN TO SYSTEMS ENGINEER ROLES</div>
+      <h1>Balamurgan<br><span>Illavarasan</span></h1>
+      <p class="sub">Pre-final year ECE student who builds working software — from AI-powered web apps to detection systems — with Python, Java, and a habit of shipping under a clock.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#projects">View projects →</a>
+        <a class="btn ghost" href="mailto:balamurganillavarasan@gmail.com">Say hello</a>
+      </div>
+      <div class="stat-rail">
+        <div class="stat"><div class="n">3×</div><div class="l">HACKATHON WINS</div></div>
+        <div class="stat"><div class="n">7.60</div><div class="l">CGPA</div></div>
+        <div class="stat"><div class="n">4</div><div class="l">LANGUAGES SPOKEN</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="pad lit"></div>
+    <div class="eyebrow">01 / About</div>
+    <div class="about-grid reveal">
+      <div>
+        <h2>Electronics background, software instincts.</h2>
+        <p>I'm an Electronics and Communication Engineering student at Vignan Institute of Technology and Science, currently pursuing my B.Tech with hands-on experience building web applications and AI-based projects using REST APIs, Git, and GitHub.</p>
+        <p>Three-time hackathon winner with a track record of solving problems fast and debugging under pressure — I'm looking for a Systems Engineer role where I can build reliable, scalable software solutions.</p>
+        <div class="lang-strip">
+          <span class="lang-pill">English</span>
+          <span class="lang-pill">Tamil</span>
+          <span class="lang-pill">Telugu</span>
+          <span class="lang-pill">Hindi</span>
+        </div>
+      </div>
+      <div>
+        <div class="edu-card">
+          <div class="deg">B.Tech, Electronics &amp; Communication Engineering</div>
+          <div class="school">Vignan Institute of Technology and Science, Telangana</div>
+          <div class="meta"><span>2023 – 2027</span><span>CGPA 7.60</span></div>
+        </div>
+        <div class="edu-card">
+          <div class="deg">Intermediate</div>
+          <div class="school">Narayana Junior College, Telangana</div>
+          <div class="meta"><span>2021 – 2023</span><span>72%</span></div>
+        </div>
+        <div class="edu-card">
+          <div class="deg">Secondary Education</div>
+          <div class="school">Narayana High School, Telangana</div>
+          <div class="meta"><span>2020 – 2021</span><span>CGPA 10.0</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="pad"></div>
+    <div class="eyebrow">02 / Projects</div>
+    <h2 class="section-title reveal">Things I've built</h2>
+
+    <div class="project reveal">
+      <div class="project-head">
+        <h3>Green Connect</h3>
+        <span class="project-tag">AI · Agriculture</span>
+      </div>
+      <div class="project-body">
+        <ul>
+          <li>Designed and developed an AI-powered platform delivering data-driven agricultural insights, applying Python and machine learning concepts to support informed farming decisions.</li>
+          <li>Built the core application logic and integrated APIs and data sources to process agricultural data and surface actionable recommendations to end users.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="project reveal">
+      <div class="project-head">
+        <h3>AI-Powered Deepfake Detection and Prevention System</h3>
+        <span class="project-tag">Machine Learning · Media</span>
+      </div>
+      <div class="project-body">
+        <ul>
+          <li>Engineered a machine learning-based system to identify manipulated media, applying AI/ML techniques to detect deepfake artifacts and flag inauthentic content.</li>
+          <li>Implemented detection logic in Python with a focus on model accuracy and reliable classification of tampered media.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="pad"></div>
+    <div class="eyebrow">03 / Skills</div>
+    <h2 class="section-title reveal">What I work with</h2>
+    <div class="skills-table reveal">
+      <div class="skill-row">
+        <div class="label">LANGUAGES</div>
+        <div class="values"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">C</span></div>
+      </div>
+      <div class="skill-row">
+        <div class="label">WEB</div>
+        <div class="values"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">REST APIs</span><span class="tag">JSON</span><span class="tag">API Integration</span></div>
+      </div>
+      <div class="skill-row">
+        <div class="label">CLOUD & TOOLS</div>
+        <div class="values"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Firebase</span><span class="tag">Google Cloud Platform</span><span class="tag">Version Control</span></div>
+      </div>
+      <div class="skill-row">
+        <div class="label">ENGINEERING TOOLS</div>
+        <div class="values"><span class="tag">VS Code</span><span class="tag">Multisim</span><span class="tag">Proteus</span><span class="tag">Scilab</span><span class="tag">MATLAB</span><span class="tag">DOSBox</span></div>
+      </div>
+      <div class="skill-row">
+        <div class="label">CORE CONCEPTS</div>
+        <div class="values"><span class="tag">Data Structures</span><span class="tag">Algorithms</span><span class="tag">Problem Solving</span><span class="tag">Debugging</span><span class="tag">Software Development</span><span class="tag">AI</span><span class="tag">Web Development</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="credentials">
+    <div class="pad"></div>
+    <div class="eyebrow">04 / Credentials</div>
+    <div class="two-col">
+      <div class="list-card reveal">
+        <h3>Certifications</h3>
+        <ul>
+          <li>Python for Data Science — IBM &amp; Cognitive Class</li>
+          <li>Python Fundamentals for Beginners — Great Learning</li>
+          <li>PCB Design and Fabrication — Pantech</li>
+          <li>Design Fundamentals with AI — Adobe</li>
+          <li>IoT Fundamentals — NPTEL</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="achievement-hero">
+          <div class="big">1st</div>
+          <div class="cap">PLACE, 3× AT INTER-COLLEGE HACKATHONS</div>
+        </div>
+        <p style="color:var(--text-dim); font-size:14px; margin-top:16px; text-align:center;">Competed against multiple teams to deliver functional solutions under time constraints — three times over.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer id="contact">
+  <div class="wrap contact-inner">
+    <div class="eyebrow" style="justify-content:center;">05 / Contact</div>
+    <h2>Let's build something reliable.</h2>
+    <p>Open to Systems Engineer roles and internship opportunities. Reach out — I reply fast.</p>
+    <div class="contact-links">
+      <a href="mailto:balamurganillavarasan@gmail.com">balamurganillavarasan@gmail.com</a>
+      <a href="tel:+919391955247">+91 93919 55247</a>
+      <a href="https://linkedin.com/in/balamurgan-illavarsan-96a978306" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/ibalamurgan" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="foot-note">Hyderabad, India — built from a resume, rendered as a page.</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // Light up spine pads as sections come into view
+  const pads = document.querySelectorAll('.pad');
+  const sections = document.querySelectorAll('section[id]');
+  const spineIo = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      const pad = e.target.querySelector('.pad');
+      if(pad && e.isIntersecting){ pad.classList.add('lit'); }
+    });
+  }, {threshold:0.3});
+  sections.forEach(s=>spineIo.observe(s));
+</script>
+
+</body>
+</html>
